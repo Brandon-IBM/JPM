@@ -76,6 +76,8 @@ test("release and handoff produce the exact results without network access", asy
   await expect(page.getByText("abstention · Unchanged", { exact: true })).toBeVisible();
   await expect(page.getByText("Review packet incomplete", { exact: true })).toBeVisible();
   await expect(page.getByText("access-boundary · Evidence unavailable", { exact: true })).toBeVisible();
+  await next(page, 2);
+  await expect(page.getByText("Review packet incomplete", { exact: true })).toBeInViewport();
   await page.getByRole("tab", { name: "Data handoff", exact: true }).click();
   await expect(page.getByText("Exploratory concept", { exact: true })).toBeVisible();
   await next(page, 3);
@@ -86,6 +88,7 @@ test("release and handoff produce the exact results without network access", asy
   await expect(page.getByText("SYN-303 · Missing currency", { exact: true })).toBeVisible();
   await expect(page.getByText("SYN-304 · Type mismatch: amount_minor must be an integer", { exact: true })).toBeVisible();
   await next(page, 2);
+  await expect(page.getByText("2 rows require review", { exact: true })).toBeInViewport();
   await expect(page.getByRole("region", { name: "Draft handoff note" })).toContainText("Team D");
 });
 

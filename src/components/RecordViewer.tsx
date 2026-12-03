@@ -35,8 +35,8 @@ export function RecordViewer({ record, stage, result, presentCount, missingCount
         {stage === "sources" && <p>{presentCount} available records · {missingCount} missing. Select any source to inspect it.</p>}
         {stage === "extract" && <p>Read the structured fields below. Missing values remain explicit.</p>}
         {["compare", "check", "findings"].includes(stage) && <><p>{result.summary}</p><div className="comparison-cards">{result.comparison.map(item => <div key={item.label}><span>{item.label}</span><strong>{item.value}</strong><small>{item.detail}</small></div>)}</div></>}
-        {stage === "human-review" && <HumanReview result={result} handoff={handoff} />}
-        {stage === "discuss" && <DiscoverySummary />}
+        {stage === "human-review" && <><p>{result.summary}</p><HumanReview result={result} handoff={handoff} /></>}
+        {stage === "discuss" && <><p>{result.summary}</p><DiscoverySummary /></>}
       </div>
       <article className={`evidence-content ${record.availability}`} aria-label={`Record ${record.id}`}>
         <div className="record-title-line"><span className="record-type">{record.kind}</span><span className={`status-label ${record.availability === "missing" ? "missing" : "neutral"}`}>{record.availability === "missing" ? "Unavailable" : "Available"}</span></div>
